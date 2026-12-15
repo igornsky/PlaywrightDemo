@@ -1,0 +1,41 @@
+CLI - command line interface
+
+Stop at first failure in run:
+pytest -x
+
+Allow pytest max failure per run:
+pytest --maxfail=2
+
+Run single test:
+pytest -k test_func_name
+
+Run a single file:
+pytest test_file.py (need to provide package as well, full path - eg tests_ui_layout\test_contact_us_page.py)
+
+Re-run last failed test only:
+pytest --lf
+
+REPORTS (pytest-reporter-html1 package):
+pytest --template=html1/index.html --report=report.html
+
+PARALLEL RUN (pytest-xdist package):
+pytest -n 3  (where 3 - number of instances - 3 browsers in a time; 'auto')
+
+
+--headed/--headless
+
+--browser=chrome --broswer=webkit(firefox)
+
+--browser-channel=chrome (real browser - if locally installed)
+
+--slowmo=4000 (in ms)
+
+--device="iPhone 11"
+
+--video=retain-on-failure
+
+--screenshot=only-on-failure (other options =on, = off)
+
+--output=test_results (for naming of screenshots)
+
+--base-url=href.. (can leave empty goto() and set it in cli)
