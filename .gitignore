@@ -1,0 +1,32 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Pytest and Playwright output
+.pytest_cache/
+report.html
+regress.html
+pytest_cli_marks.txt
+test_results/
+test-results/
+playwright-report/
+blob-report/
+*.webm
+
+# PyCharm local state
+.idea/workspace.xml
+.idea/shelf/
+.idea/caches/
+
+# Secrets
+.env
+utils/secret_config.py
+
+# OS
+.DS_Store
+Thumbs.db
