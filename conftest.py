@@ -1,5 +1,10 @@
+import os
+
 import pytest
 from playwright.sync_api import Playwright, TimeoutError as PlaywrightTimeoutError, expect
+
+import utils.secret_config
+
 
 @pytest.fixture(scope="session")
 def set_up(browser):
@@ -38,7 +43,9 @@ def login_set_up(set_up):
         timeout=15000,
     )
     page.get_by_role("textbox", name="Password").click()
-    page.get_by_role("textbox", name="Password").fill("test123", timeout=2000)
+    #page.get_by_role("textbox", name="Password").fill(utils.secret_config.PASSWORD, timeout=2000)
+    page.get_by_role("textbox", name="Password").fill(os.environ['PASSWORD'], timeout=2000)
+
     #setting timeout for fill function
     page.get_by_test_id("submit").get_by_test_id("buttonElement").click()
     expect(page.get_by_role("button", name="Log in with Email")).to_be_hidden()
