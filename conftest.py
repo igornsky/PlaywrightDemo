@@ -3,8 +3,6 @@ import os
 import pytest
 from playwright.sync_api import Playwright, TimeoutError as PlaywrightTimeoutError, expect
 
-import utils.secret_config
-
 try:
     PASSWORD = os.environ['PASSWORD']
 except KeyError:
