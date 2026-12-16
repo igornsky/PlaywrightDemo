@@ -5,6 +5,12 @@ from playwright.sync_api import Playwright, TimeoutError as PlaywrightTimeoutErr
 
 import utils.secret_config
 
+try:
+    PASSWORD = os.environ['PASSWORD']
+except KeyError:
+    import utils.secret_config
+    PASSWORD = utils.secret_config.PASSWORD
+
 
 @pytest.fixture(scope="session")
 def set_up(browser):
@@ -44,7 +50,7 @@ def login_set_up(set_up):
     )
     page.get_by_role("textbox", name="Password").click()
     #page.get_by_role("textbox", name="Password").fill(utils.secret_config.PASSWORD, timeout=2000)
-    page.get_by_role("textbox", name="Password").fill(os.environ['PASSWORD'], timeout=2000)
+    page.get_by_role("textbox", name="Password").fill(PASSWORD)
 
     #setting timeout for fill function
     page.get_by_test_id("submit").get_by_test_id("buttonElement").click()
